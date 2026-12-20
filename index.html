@@ -88,6 +88,8 @@ figure{margin:0}
 .card{background:var(--bg);display:flex;flex-direction:column}
 .card .plate{aspect-ratio:16/10}
 .card .plate.white{background:#fff}
+.plate.vid{display:block}
+.play{position:absolute;left:12px;bottom:12px;background:#111;color:#fff;font-size:14px;font-weight:500;padding:6px 12px}
 .duo{display:grid;grid-template-columns:1fr 1fr;height:100%}
 .duo img{width:100%;height:100%}
 .card .plate svg{display:block;width:100%;height:100%}
@@ -306,17 +308,7 @@ h2{break-after:avoid}
         </div>
       </article>
       <article class="card">
-        <div class="plate" aria-label="Diagram of a robot following a tape line and sorting cat and dog images" role="img">
-          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="320" height="200" fill="var(--plane)"/>
-            <path d="M-10 170 C60 170 70 110 130 110 S210 60 330 60" fill="none" stroke="#1f6fd1" stroke-width="12"/>
-            <path d="M-10 170 C60 170 70 110 130 110 S210 60 330 60" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6" opacity=".7"/>
-            <g transform="translate(116 86) rotate(-18)"><rect x="-22" y="-16" width="44" height="32" rx="4" fill="var(--ink)"/><rect x="14" y="-6" width="10" height="12" fill="var(--y)"/><rect x="-26" y="-20" width="12" height="7" fill="var(--soft)"/><rect x="-26" y="13" width="12" height="7" fill="var(--soft)"/><rect x="10" y="-20" width="12" height="7" fill="var(--soft)"/><rect x="10" y="13" width="12" height="7" fill="var(--soft)"/></g>
-            <rect x="196" y="104" width="94" height="72" fill="#fff"/><rect x="200" y="108" width="40" height="64" fill="#efefec"/><rect x="246" y="108" width="40" height="64" fill="#efefec"/>
-            <rect x="203" y="118" width="34" height="44" fill="none" stroke="#e0b800" stroke-width="3"/><text x="205" y="115" font-size="10" font-family="Hanken Grotesk,sans-serif" fill="#111">cat</text>
-            <rect x="249" y="118" width="34" height="44" fill="none" stroke="#111" stroke-width="1.5"/><text x="251" y="115" font-size="10" font-family="Hanken Grotesk,sans-serif" fill="#111">dog</text>
-          </svg>
-        </div>
+        <a class="plate vid" href="projects/robot-vision.html#video" aria-label="Watch the robot follow the line"><img src="img/line-following.jpg" alt="The HiWonder robot following a green tape line on a table"><span class="play">▶ Watch the video</span></a>
         <div class="body">
           <span class="tag">MSE 112 · Group 9 · Python on Raspberry Pi</span>
           <h3>Robot vision: line following, avoidance and YOLOX sorting</h3>
