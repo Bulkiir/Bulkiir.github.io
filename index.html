@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bul Kiir Aguer</title>
+<meta name="claude:search" content="A mechatronics engineering student's portfolio website for employers, showing robotics, CAD, 3D printing, computer vision, system modelling and game programming projects with photos and CAD renders. White pages with black type, grey panels and yellow highlights marking details still to be filled in. Also called a CV site, engineering portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm, confident, for hiring managers who skim
+   IDEA an architect's monograph: a bound book of one engineer's work, numbered plates with captions
+   PICTURE the 3D-printed gripper lifting a chess king, large, as plate 1; each project gets its own plate
+   COLOUR white, black, concrete #d8d8d4 planes, safety yellow #ffe600 marks what still needs filling
+   TYPE Hanken Grotesk 500 display + Hanken Grotesk text
+   LAYOUT laptop: name and summary left, photo plate right; projects as a stepped case study then cards; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--soft:light-dark(#55554f,#b5b5ad);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#232321);--line:light-dark(#111111,#f2f2ee);--y:#ffe600;--yink:#111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0 0 .8em;max-width:66ch}
+.soft{color:var(--soft)}
+.small{font-size:15px}
+.fill{background:var(--y);color:var(--yink);padding:.05em .3em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.note i{width:14px;height:14px;background:var(--y);display:inline-block;flex:none}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-weight:700;white-space:nowrap}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;padding:6px 0}
+nav .links a:hover,nav .links a:focus-visible{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.hero .txt{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.role{font-size:22px;margin-top:18px;font-weight:500}
+.lede{font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);text-decoration:none;font-weight:500;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+figure{margin:0}
+.plate{background:var(--plane);overflow:hidden;position:relative}
+.plate img{width:100%;height:100%;object-fit:cover}
+.hero .plate{height:100%;min-height:380px;max-height:560px}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-top:8px;color:var(--soft)}
+.cap b{color:var(--ink);font-weight:500;white-space:nowrap}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.facts div{padding:16px 16px 0 0}
+.facts small{display:block;font-size:14px;color:var(--soft)}
+.facts span{font-size:18px;font-weight:500}
+
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-top:24px}
+.sec>header p{font-size:15px;color:var(--soft);margin-top:12px}
+.grey{background:var(--plane2)}
+
+.case h2{margin-bottom:14px}
+.case .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-top:24px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;align-content:start;margin:0}
+.meta dt{color:var(--soft)}
+.meta dd{margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.step{display:flex;flex-direction:column;gap:10px}
+.step .plate{aspect-ratio:4/3;background:#fff}
+.step .plate img{object-fit:contain}
+.step .plate.photo img{object-fit:cover}
+.step .num{font-size:14px;color:var(--soft)}
+.step p{font-size:15.5px;margin:0}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:20px;margin-top:28px;align-items:stretch}
+.result .plate{aspect-ratio:4/3}
+.result .box{background:var(--ink);color:var(--bg);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.result .box p{margin:0;font-size:16px}
+.result .box b{font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);display:flex;flex-direction:column}
+.card .plate{aspect-ratio:16/10}
+.card .plate.white{background:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.duo img{width:100%;height:100%}
+.card .plate svg{display:block;width:100%;height:100%}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card.wide .plate{aspect-ratio:auto;min-height:100%}
+.card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:14px;color:var(--soft)}
+.card ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.card li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:4px 10px;background:var(--plane2);border:1px solid color-mix(in srgb,var(--line) 18%,transparent);white-space:nowrap}
+.card .chips{margin-top:auto;padding-top:6px}
+
+.job{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.job:first-child{padding-top:0}
+.when{font-size:15px;color:var(--soft);white-space:nowrap}
+.job ul{margin:8px 0 0;padding-left:1.1em}
+.job li{margin:4px 0}
+
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.skills h3{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;font-size:18px}
+.skills .chip{font-size:15px;padding:6px 12px;background:var(--bg)}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu article{border-top:4px solid var(--ink);padding-top:14px}
+
+.docs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.docs h3{font-size:18px}
+.docs>div>span{font-size:14px;color:var(--soft);white-space:nowrap}
+
+.contact{background:var(--ink);color:var(--bg)}
+.contact .sec{border-color:var(--bg)}
+.contact .soft{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.clist div{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.clist small{display:block;font-size:14px;opacity:.75}
+.clist span{font-size:19px;overflow-wrap:anywhere}
+footer{font-size:14px;padding:20px max(5vw,16px);border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:var(--ink);color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:1fr 1fr}.result .box{grid-column:1/-1}}
+@media(max-width:760px){
+.card.wide{display:flex}
+.card.wide .plate{aspect-ratio:16/10;min-height:0}
+.hero,.sec,.case .intro{grid-template-columns:minmax(0,1fr)}
+.hero .plate{min-height:280px;height:auto;aspect-ratio:4/3}
+.projects,.edu,.clist,.skills{grid-template-columns:minmax(0,1fr)}
+nav .links{display:none}
+}
+@media(max-width:520px){.job{grid-template-columns:minmax(0,1fr);gap:4px}.steps{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{
+:root{color-scheme:light}
+body{font-size:10pt;background:#fff;color:#111}
+nav,.no-print,footer{display:none!important}
+.band{padding:0 0 16px}
+h1{font-size:36pt}h2{font-size:19pt}h3{font-size:12pt}
+.lede{font-size:11.5pt}.role{font-size:13pt}
+.hero{grid-template-columns:1fr 1fr;gap:18px}
+.hero .plate{min-height:0;height:auto;aspect-ratio:4/3}
+.sec{grid-template-columns:1fr 3.4fr;gap:18px;padding-top:12px}
+.steps{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.step p,.card ul,.small{font-size:9pt}
+.result{grid-template-columns:1fr 1fr 1.2fr;gap:10px;margin-top:14px}
+.result .box{grid-column:auto;padding:14px}
+.result .box b{font-size:15pt}
+.result .box p{font-size:9pt}
+.projects{grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid #ccc;break-inside:avoid}
+.card .plate{aspect-ratio:3/1}
+.card.wide .plate{aspect-ratio:auto}
+.chip{font-size:8pt;padding:2px 6px}
+.skills{grid-template-columns:1fr 1fr;gap:14px;break-inside:avoid}
+.skills .chip{font-size:8.5pt;padding:3px 8px}
+.job,.edu article,.docs div,.step,.result{break-inside:avoid}
+.job{padding:8px 0}
+h2{break-after:avoid}
+.case{break-before:page}
+.docs{break-inside:avoid}
+
+.grey{background:#fff}
+.contact{background:#fff;color:#111;break-inside:avoid}
+.contact .sec{border-color:#111}
+.contact .soft{color:#555}
+.clist div{border-color:#ccc;padding:8px 0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Bul Kiir Aguer</b>
+    <div class="links">
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap">
+    <div class="hero">
+      <div class="txt">
+        <div>
+          <h1>Bul Kiir Aguer</h1>
+          <p class="role">Third-year Mechatronic Systems Engineering student at Simon Fraser University</p>
+          <p class="lede">I design, build and program robots: reverse-engineered CAD, 3D-printed parts, computer vision on a Raspberry Pi, and a digital twin that mirrors a real robot arm in ROS 2. I also write games in C and C++.</p>
+          <p class="soft">Third-year undergraduate looking for a mechatronics co-op position.</p>
+          <span class="note"><i></i>Yellow marks details still to be filled in</span>
+        </div>
+        <div class="btns no-print">
+          <a class="btn solid" href="#work">See projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="Bul-Kiir-Aguer-portfolio.pdf">Download PDF</a>
+        </div>
+      </div>
+      <figure>
+        <div class="plate"><img src="img/grip-side.jpg" alt="White 3D-printed gripper sleeve on a robot arm holding a wooden chess king"></div>
+        <figcaption class="cap"><span>Plate 1. Our 3D-printed gripper sleeve lifting a chess king.</span><b>MSE 212</b></figcaption>
+      </figure>
+    </div>
+    <div class="facts">
+      <div><small>Field</small><span>Mechatronic Systems Engineering</span></div>
+      <div><small>Focus</small><span>Robotics, CAD, embedded code</span></div>
+      <div><small>Based in</small><span>Burnaby, BC</span></div>
+      <div><small>Looking for</small><span>Mechatronics co-op</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap sec">
+    <header><h2>About</h2></header>
+    <div>
+      <p>I'm studying Mechatronic Systems Engineering, where my coursework has taken a robot from a static STEP file all the way to a calibrated digital twin. Along the way I've reverse engineered parts in SolidWorks, 3D scanned and modelled objects, designed and iterated a printed gripper, and programmed line following, obstacle avoidance and YOLOX object detection in Python on a Raspberry Pi.</p>
+      <p>I work well in teams. On a six-person client project I was the research and cost analyst for a semi-automated service dog vest built on a budget of just over $100.</p>
+      <p>Outside the lab I mentor refugee students through the Kakuma Empowerment Program, help international students settle in with WUSC at SFU, and play soccer. I came to SFU on a full scholarship.</p>
+      <p>What draws me to mechatronics is the moment a design leaves the screen and has to work in the real world: a gripper that slips until the curve is right, or a digital twin that only matches once the joint limits are tuned. In a co-op I want to keep closing that gap between model and machine, working across mechanical design, electronics and code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band grey case" id="work">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h2>Teaching a robot to pick up a chess king</h2>
+        <p>A HiWonder mecanum-wheel robot couldn't reliably grip a chess king with its stock gripper. Over four linked projects our team rebuilt the robot in CAD, scanned the piece, designed a custom 3D-printed gripper sleeve, and built a digital twin that follows the real arm.</p>
+      </div>
+      <dl class="meta">
+        <dt>Course</dt><dd>MSE 212, Mechatronic Design Studio II, Group 32</dd>
+        <dt>Team</dt><dd>Three students: Mostafa, Nazar and me</dd>
+        <dt>My role</dt><dd>Led mechanical design, engineering drawings and component integration</dd>
+        <dt>When</dt><dd>January to April 2026</dd>
+        <dt>Tools</dt><dd>SolidWorks, 3D scanner, FDM printing, Fusion 360, URDF, ROS 2 RViz2, MQTT</dd>
+      </dl>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="plate"><img src="img/cad-assembly.jpg" alt="SolidWorks assembly of the robot chassis and mecanum wheel"></div>
+        <span class="num">Step 1 · CAD reconstruction</span>
+        <h3>From STEP file to editable parts</h3>
+        <p>Rebuilt the robot body and wheels as parametric SolidWorks parts using Convert Entities, Measure, Revolve and Hole Wizard, then mated them into a full assembly. Fixed rebuild errors by moving fillets to the end of the feature tree.</p>
+      </article>
+      <article class="step">
+        <div class="plate"><div class="duo"><img src="img/scan-mesh.jpg" alt="Raw STL scan mesh of a chess king" style="object-fit:contain"><img src="img/scan-model.jpg" alt="Smooth parametric SolidWorks model of the chess king" style="object-fit:contain"></div></div>
+        <span class="num">Step 2 · 3D scan and reverse engineering</span>
+        <h3>Mesh to parametric model</h3>
+        <p>3D scanned the king, then traced its profile with splines on reference planes and revolved it into a clean model. Also rebuilt the stock gripper from STEP to find why it couldn't hold the piece.</p>
+      </article>
+      <article class="step">
+        <div class="plate"><img src="img/sleeve-sketch.jpg" alt="SolidWorks sketch of the curved gripper sleeve with dimensions"></div>
+        <span class="num">Step 3 · Design and iteration</span>
+        <h3>A curved clamp, printed twice</h3>
+        <p>Designed a sleeve that wraps the king's neck. The first print opened too wide and let the piece slip, so we re-measured, tightened the spacing and matched the curvature. The refined print lifted the king steadily.</p>
+      </article>
+      <article class="step">
+        <div class="plate photo"><img src="img/twin-urdf.jpg" alt="URDF model of the robot with coloured links in a web viewer"></div>
+        <span class="num">Step 4 · Digital twin</span>
+        <h3>A twin that moves with the robot</h3>
+        <p>Defined revolute joints in Fusion 360, added our gripper tips, exported URDF and ran it in ROS 2 RViz2 over MQTT. Instead of guessing joint limits, we tuned them in a web URDF viewer, which gave a very close match to the real arm.</p>
+      </article>
+    </div>
+    <div class="result">
+      <figure><div class="plate"><img src="img/grip-top.jpg" alt="Top view of the white gripper sleeve closed around the chess king"></div></figure>
+      <figure><div class="plate"><img src="img/robot-top.jpg" alt="Top view of the mecanum-wheel robot with the white gripper sleeves fitted"></div></figure>
+      <div class="box">
+        <b>The refined sleeve lifted the chess king with stable, repeatable grip.</b>
+        <p>Next steps we proposed: add wheel tracking so the twin can estimate the robot's position, and add joint encoders to close the loop between the real arm and its twin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap sec">
+    <header><h2>More projects</h2><p>Client design, robot vision, software and system modelling.</p></header>
+    <div class="projects">
+      <article class="card">
+        <div class="plate white"><div class="duo"><img src="img/vest-cad.jpg" alt="CAD render of the vest's curved drag chain closing mechanism" style="object-fit:contain"><img src="img/vest-proto.jpg" alt="Prototype drag chain with wiring and printed brackets" style="object-fit:cover"></div></div>
+        <div class="body">
+          <span class="tag">Client design project · Team Kappa · Jan to Apr 2024</span>
+          <h3>Semi-automated service dog vest</h3>
+          <ul>
+            <li>Built for a client who uses a wheelchair and couldn't reach under her dog to close its vest.</li>
+            <li>Motors pull a drag chain around the dog on fishing line; an electromagnet and metal plate snap it closed, run from switches.</li>
+            <li>My role: research and cost analyst. Final parts cost $144.82 in a team of six over three months.</li>
+          </ul>
+          <div class="chips"><span class="chip">Concept screening</span><span class="chip">Cost analysis</span><span class="chip">Prototyping</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="plate" aria-label="Diagram of a robot following a tape line and sorting cat and dog images" role="img">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="200" fill="var(--plane)"/>
+            <path d="M-10 170 C60 170 70 110 130 110 S210 60 330 60" fill="none" stroke="#1f6fd1" stroke-width="12"/>
+            <path d="M-10 170 C60 170 70 110 130 110 S210 60 330 60" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6" opacity=".7"/>
+            <g transform="translate(116 86) rotate(-18)"><rect x="-22" y="-16" width="44" height="32" rx="4" fill="var(--ink)"/><rect x="14" y="-6" width="10" height="12" fill="var(--y)"/><rect x="-26" y="-20" width="12" height="7" fill="var(--soft)"/><rect x="-26" y="13" width="12" height="7" fill="var(--soft)"/><rect x="10" y="-20" width="12" height="7" fill="var(--soft)"/><rect x="10" y="13" width="12" height="7" fill="var(--soft)"/></g>
+            <rect x="196" y="104" width="94" height="72" fill="#fff"/><rect x="200" y="108" width="40" height="64" fill="#efefec"/><rect x="246" y="108" width="40" height="64" fill="#efefec"/>
+            <rect x="203" y="118" width="34" height="44" fill="none" stroke="#e0b800" stroke-width="3"/><text x="205" y="115" font-size="10" font-family="Hanken Grotesk,sans-serif" fill="#111">cat</text>
+            <rect x="249" y="118" width="34" height="44" fill="none" stroke="#111" stroke-width="1.5"/><text x="251" y="115" font-size="10" font-family="Hanken Grotesk,sans-serif" fill="#111">dog</text>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">MSE 112 · Group 9 · Python on Raspberry Pi</span>
+          <h3>Robot vision: line following, avoidance and YOLOX sorting</h3>
+          <ul>
+            <li>Line following with the robot camera and OpenCV, steering four motors from a PID output.</li>
+            <li>Distance-sensor check that stops the robot, drives around the obstacle, then returns to the line.</li>
+            <li>Used a YOLOX Nano model to tell a cat image from a dog image and had the arm pick and place an object on the target side.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">PID</span><span class="chip">YOLOX</span><span class="chip">Inverse kinematics</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="plate" role="img" aria-label="Brick Breaker game screen: red bricks, white paddle, green ball, lives counter">
+          <svg id="bb" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        </div>
+        <div class="body">
+          <span class="tag">C · Sep to Dec 2024</span>
+          <h3>Brick Breaker in C with SDL2</h3>
+          <ul>
+            <li>800 × 600 arcade game with a 5 × 10 brick wall, paddle, ball and three lives, running at about 60 fps.</li>
+            <li>Split into game, physics, render and input modules with a Makefile build.</li>
+            <li>Handles wall, paddle and brick collisions with physics-based reflection, manages memory by hand, and draws the lives counter with SDL_ttf.</li>
+          </ul>
+          <a class="small" href="https://github.com/Bulkiir/brick-breaker">Code on GitHub: github.com/Bulkiir/brick-breaker</a>
+          <div class="chips"><span class="chip">C</span><span class="chip">SDL2</span><span class="chip">Make</span><span class="chip">Game loop</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="plate" role="img" aria-label="Terminal showing the opening of a text adventure game">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="200" fill="#111"/>
+            <rect width="320" height="18" fill="#2b2b29"/><circle cx="12" cy="9" r="4" fill="#555"/><circle cx="24" cy="9" r="4" fill="#555"/><circle cx="36" cy="9" r="4" fill="#555"/>
+            <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#e8e8e2">
+              <text x="12" y="38">You are standing in the middle of a</text>
+              <text x="12" y="51">small shipwreck.</text>
+              <text x="12" y="70">You see Nobody in the Area</text>
+              <text x="12" y="83">In your hand you hold a sword (5 damage)</text>
+              <text x="12" y="108">Where do you want to go Next?</text>
+              <text x="12" y="121">(R)ight, (L)eft, (U)p, (D)own</text>
+              <text x="12" y="140" fill="#ffe600">&gt; R</text>
+            </g>
+            <rect x="34" y="132" width="7" height="11" fill="#ffe600"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">C++ · Sep to Dec 2024</span>
+          <h3>Text adventure game in C++</h3>
+          <ul>
+            <li>A grid of rooms to explore, from a shipwreck to a mountain meadow where a dragon named Flappy waits.</li>
+            <li>Turn-based combat with random damage, health recovery after fights, and sword upgrades from treasure rooms.</li>
+            <li>Rooms, player and rewards modelled with structs, enums and vectors, with input validation.</li>
+          </ul>
+          <a class="small" href="https://github.com/Bulkiir/text-adventure">Code on GitHub: github.com/Bulkiir/text-adventure</a>
+          <div class="chips"><span class="chip">C++</span><span class="chip">Structs and enums</span><span class="chip">STL vectors</span></div>
+        </div>
+      </article>
+      <article class="card wide">
+        <div class="plate"><img src="img/rlc-scope.jpg" alt="Oscilloscope showing a square-wave input and the ringing, decaying response of an RLC circuit"></div>
+        <div class="body">
+          <span class="tag">MSE 281 Modelling of Mechatronic Systems · Team of four · Sep to Dec 2025</span>
+          <h3>Mass-spring-damper modelling, simulation and RLC analog</h3>
+          <ul>
+            <li>Measured the forced and frequency response of a mass-spring-damper cart (OSCAR) with three springs from 263 to 1,226 N/m, estimating motor gain and static friction.</li>
+            <li>Simulated free and forced MSD responses and a nonlinear inverted pendulum in MATLAB.</li>
+            <li>Built RLC circuits on a breadboard as electrical analogs of the cart and a beam on top, derived the transfer functions, and measured step and sine responses with a function generator and oscilloscope.</li>
+            <li>The simulations matched theory but the hardware did not. We traced the gap to friction in the apparatus and to forcing a fourth-order system into one second-order loop.</li>
+          </ul>
+          <div class="chips"><span class="chip">MATLAB</span><span class="chip">Transfer functions</span><span class="chip">Frequency response</span><span class="chip">RLC circuits</span><span class="chip">Oscilloscope</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="wrap sec" style="margin-top:clamp(28px,4vw,48px)">
+    <header><h2>Coursework projects</h2><p>Smaller builds and analysis work.</p></header>
+    <div class="docs cw">
+      <div><div><h3>Autonomous line-following robot</h3><p class="small soft" style="margin:4px 0 0">Designed the chassis in SOLIDWORKS and programmed an Arduino controller with PWM motor control and real-time sensor feedback.</p></div><span>Jan to Apr 2025</span></div>
+      <div><div><h3>DIY electromagnetic speaker</h3><p class="small soft" style="margin:4px 0 0">Built a working speaker from AC circuit principles and tested how resonance and materials changed its vibration.</p></div><span>Jan to Apr 2025</span></div>
+      <div><div><h3>Electronic circuits design and analysis</h3><p class="small soft" style="margin:4px 0 0">Designed and tested RC, RL and RLC circuits with nodal and mesh analysis, and measured amplifier frequency response.</p></div><span>Jan to Apr 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey" id="experience">
+  <div class="wrap sec">
+    <header><h2>Experience</h2><p>Work and volunteering, most recent first.</p></header>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap sec">
+    <header><h2>Skills</h2><p>From my projects, labs and coursework.</p></header>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<section class="band grey" id="education">
+  <div class="wrap sec">
+    <header><h2>Education</h2></header>
+    <div>
+      <div class="edu">
+        <article><h3>BASc, Mechatronic Systems Engineering</h3><p class="soft" style="margin-top:6px">Simon Fraser University, Burnaby, BC · Sep 2023 to present · Third year</p><p class="small">Relevant coursework: Mechatronic Design Studio I and II, Modelling of Mechatronic Systems, Electronic Circuits, Signals and Systems, Kinematics and Dynamics, Strength of Materials, Engineering Measurement and Data Analysis.</p></article>
+        <article><h3>Awards and certificates</h3><p class="small" style="margin-top:8px">Full scholarship to Simon Fraser University for outstanding high school performance.</p><p class="small">WHMIS · Security Licence</p></article>
+      </div>
+      <div class="docs" style="margin-top:28px">
+        <h3 style="margin-bottom:6px">Reports and presentations</h3>
+        <div><h3>Semi-Automated Service Dog Vest, final report and presentation</h3><span>Team Kappa · 2024</span></div>
+        <div><h3>Design and evaluation of a 3D-printed gripper sleeve</h3><span>MSE 212</span></div>
+        <div><h3>Digital twin lab: Fusion 360 to URDF to ROS 2</h3><span>MSE 212</span></div>
+        <div><h3>Reverse engineering with 3D scanning and SolidWorks</h3><span>MSE 212</span></div>
+        <div><h3>YOLOX object detection and pick and place</h3><span>MSE 112</span></div>
+        <div><h3>Mass-spring-damper systems: experiments, simulation and RLC analogs</h3><span>MSE 281 · 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap sec">
+    <header><h2>Let's talk</h2><p class="soft">Reports, CAD files and demo videos available on request.</p></header>
+    <div class="clist">
+      <div><small>Email</small><span><a href="mailto:bul_kiir_aguer@sfu.ca">bul_kiir_aguer@sfu.ca</a></span></div>
+      <div><small>LinkedIn</small><span><a href="https://linkedin.com/in/bul-kiir-aguer">linkedin.com/in/bul-kiir-aguer</a></span></div>
+      <div><small>GitHub</small><span><a href="https://github.com/Bulkiir">github.com/Bulkiir</a></span></div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Bul Kiir Aguer</footer>
+
+<script>
+{
+const F=s=>`<span class="fill">${s}</span>`;
+const jobs=[
+ {t:"Field intrusion security guard",o:"FIFA training area",w:"Jun to Jul 2026",b:["Managed perimeter security and access control for professional athletes.","Monitored restricted training zones and responded to incidents."]},
+ {t:"Security guard",o:"Cabana Lounge, Vancouver, BC",w:"Nov 2025 to May 2026",b:["Ran entry screening and enforced venue security policies.","De-escalated conflicts and wrote incident and shift reports for management."]},
+ {t:"Tree planter",o:"Apex Reforestation and Brown Bear Reforestation, BC and Alberta",w:"Apr 2024 to Jul 2025",b:["Met daily production targets in demanding outdoor conditions.","Managed my own time and kept output consistent across long seasons."]},
+ {t:"Mentor (volunteer)",o:"Kakuma Empowerment Program",w:"Apr 2024 to now",b:["Give academic guidance, career support and leadership development to refugee students, and contribute recurring financial support."]},
+ {t:"Local committee member (volunteer)",o:"World University Service of Canada (WUSC), SFU",w:"Sep 2023 to now",b:["Coordinate student engagement workshops and help international students settle in."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w}</div><div><h3>${j.t}</h3><div class="soft small" style="margin-top:4px">${j.o}</div><ul>${j.b.map(b=>`<li>${b}</li>`).join('')}</ul></div></div>`).join('');
+const sk=[
+ {h:"Mechanical design and CAD",c:["SOLIDWORKS parts and assemblies","Engineering drawings","GD&T","Reverse engineering from STEP","3D scanning (STL to SLDPRT)","Fusion 360","Granta EduPack"]},
+ {h:"Robotics and vision",c:["ROS 2 and RViz2","URDF and digital twins","MQTT","Raspberry Pi","OpenCV","YOLOX","PID control","Inverse kinematics"]},
+ {h:"Programming and analysis",c:["C","C++","Python","MATLAB","Simulink","SDL2","Git and GitHub","Make"]},
+ {h:"Electronics and embedded",c:["Arduino","PWM motor control","Sensor integration","RC, RL and RLC circuits","Oscilloscope","Multimeter","Function generator","Breadboarding"]},
+ {h:"Manufacturing",c:["3D printing","Milling","Turning","Rapid prototyping","Tolerance checks","Sensor calibration","Uncertainty analysis"]},
+ {h:"Teamwork and design process",c:["Client requirements","Concept screening","Cost analysis","Prototyping and iteration","Technical reports","Presentations"]}
+];
+document.getElementById('sk').innerHTML=sk.map(g=>`<div><h3>${g.h}</h3><div class="chips">${g.c.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+let b='<rect width="800" height="500" fill="#000"/>';
+const gone=new Set(['4-3','4-4','4-5','3-4','4-8','3-0','4-0']);
+for(let i=0;i<5;i++)for(let j=0;j<10;j++)if(!gone.has(i+'-'+j))b+=`<rect x="${j*80+5}" y="${i*30+50}" width="70" height="20" fill="#ff0000"/>`;
+b+='<rect x="390" y="300" width="16" height="16" fill="#00ff00"/><rect x="330" y="470" width="100" height="10" fill="#fff"/>';
+b+='<text x="8" y="34" font-family="Hanken Grotesk,sans-serif" font-size="26" fill="#fff">Lives: 3</text><path d="M372 330 L398 308" stroke="#00ff00" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/>';
+document.getElementById('bb').innerHTML=b;
+}
+</script>
+</body>
+</html>
