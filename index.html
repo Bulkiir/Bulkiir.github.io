@@ -100,6 +100,8 @@ figure{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:14px;padding:4px 10px;background:var(--plane2);border:1px solid color-mix(in srgb,var(--line) 18%,transparent);white-space:nowrap}
 .card .chips{margin-top:auto;padding-top:6px}
+.more{font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;min-height:36px;gap:6px}
+.more:hover{text-decoration:underline}
 
 .job{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
 .job:first-child{padding-top:0}
@@ -279,6 +281,7 @@ h2{break-after:avoid}
       <div class="box">
         <b>The refined sleeve lifted the chess king with stable, repeatable grip.</b>
         <p>Next steps we proposed: add wheel tracking so the twin can estimate the robot's position, and add joint encoders to close the loop between the real arm and its twin.</p>
+        <a class="btn" style="border-color:var(--bg);align-self:flex-start" href="projects/chess-gripper.html">Read the full case study →</a>
       </div>
     </div>
   </div>
@@ -298,6 +301,7 @@ h2{break-after:avoid}
             <li>Motors pull a drag chain around the dog on fishing line; an electromagnet and metal plate snap it closed, run from switches.</li>
             <li>My role: research and cost analyst. Final parts cost $144.82 in a team of six over three months.</li>
           </ul>
+          <a class="more" href="projects/dog-vest.html">Read the full project →</a>
           <div class="chips"><span class="chip">Concept screening</span><span class="chip">Cost analysis</span><span class="chip">Prototyping</span></div>
         </div>
       </article>
@@ -321,6 +325,7 @@ h2{break-after:avoid}
             <li>Distance-sensor check that stops the robot, drives around the obstacle, then returns to the line.</li>
             <li>Used a YOLOX Nano model to tell a cat image from a dog image and had the arm pick and place an object on the target side.</li>
           </ul>
+          <a class="more" href="projects/robot-vision.html">Read the full project →</a>
           <div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">PID</span><span class="chip">YOLOX</span><span class="chip">Inverse kinematics</span></div>
         </div>
       </article>
@@ -336,7 +341,7 @@ h2{break-after:avoid}
             <li>Split into game, physics, render and input modules with a Makefile build.</li>
             <li>Handles wall, paddle and brick collisions with physics-based reflection, manages memory by hand, and draws the lives counter with SDL_ttf.</li>
           </ul>
-          <a class="small" href="https://github.com/Bulkiir/brick-breaker">Code on GitHub: github.com/Bulkiir/brick-breaker</a>
+          <a class="more" href="https://github.com/Bulkiir/brick-breaker">View the code on GitHub →</a>
           <div class="chips"><span class="chip">C</span><span class="chip">SDL2</span><span class="chip">Make</span><span class="chip">Game loop</span></div>
         </div>
       </article>
@@ -365,7 +370,7 @@ h2{break-after:avoid}
             <li>Turn-based combat with random damage, health recovery after fights, and sword upgrades from treasure rooms.</li>
             <li>Rooms, player and rewards modelled with structs, enums and vectors, with input validation.</li>
           </ul>
-          <a class="small" href="https://github.com/Bulkiir/text-adventure">Code on GitHub: github.com/Bulkiir/text-adventure</a>
+          <a class="more" href="https://github.com/Bulkiir/text-adventure">View the code on GitHub →</a>
           <div class="chips"><span class="chip">C++</span><span class="chip">Structs and enums</span><span class="chip">STL vectors</span></div>
         </div>
       </article>
@@ -380,6 +385,7 @@ h2{break-after:avoid}
             <li>Built RLC circuits on a breadboard as electrical analogs of the cart and a beam on top, derived the transfer functions, and measured step and sine responses with a function generator and oscilloscope.</li>
             <li>The simulations matched theory but the hardware did not. We traced the gap to friction in the apparatus and to forcing a fourth-order system into one second-order loop.</li>
           </ul>
+          <a class="more" href="projects/msd-modelling.html">Read the full project →</a>
           <div class="chips"><span class="chip">MATLAB</span><span class="chip">Transfer functions</span><span class="chip">Frequency response</span><span class="chip">RLC circuits</span><span class="chip">Oscilloscope</span></div>
         </div>
       </article>

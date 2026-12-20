@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot vision on Raspberry Pi</title>
+<meta name="claude:search" content="Robotics course project case study: Python on a Raspberry Pi robot for camera line following with PID steering, ultrasonic obstacle avoidance, and YOLOX cat and dog image classification driving a pick and place arm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--soft:light-dark(#55554f,#b5b5ad);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#232321);--line:light-dark(#111111,#f2f2ee)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:16px;align-items:center}
+nav b{font-weight:700;white-space:nowrap}
+nav a.back{margin-left:auto;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav a.back:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+h2{font-size:clamp(24px,3vw,32px);margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 .9em;max-width:70ch}
+.lede{font-size:19px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:15px;margin:22px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta dt{color:var(--soft)}.meta dd{margin:0}
+.hero{margin-top:28px;background:var(--plane)}
+.hero img{width:100%;max-height:560px;object-fit:cover}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.figs .pl{background:#fff;aspect-ratio:4/3;overflow:hidden}
+.figs .pl img{width:100%;height:100%;object-fit:contain}
+.figs .pl.cover img{object-fit:cover}
+ul{padding-left:1.2em;max-width:70ch}li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;margin:10px 0 18px;min-width:min(100%,420px)}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 22%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:14px;padding:4px 10px;background:var(--plane2);border:1px solid color-mix(in srgb,var(--line) 18%,transparent);white-space:nowrap}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid #ffe600;outline-offset:2px}
+@media print{nav,.next{display:none}body{font-size:10.5pt}}
+</style>
+</head>
+<body>
+<nav><b>Bul Kiir Aguer</b><a class="back" href="../index.html#work">Back to all projects</a></nav>
+<main class="wrap">
+
+<h1>Robot vision: line following, obstacle avoidance and YOLOX sorting</h1>
+<p class="lede">A series of labs on a HiWonder robot with a Raspberry Pi, a camera and an arm. We programmed it in Python to follow a coloured tape line, get around obstacles, and sort objects by recognising images.</p>
+<dl class="meta">
+<dt>Course</dt><dd>MSE 112, Simon Fraser University</dd>
+<dt>Team</dt><dd>Group 9: Bul Kiir Aguer, Darryl Buma and Dhruv Anad</dd>
+<dt>Tools</dt><dd>Python, Raspberry Pi, HiwonderSDK, OpenCV, YOLOX, PWM servos</dd>
+</dl>
+
+<h2>Line following and obstacle avoidance</h2>
+<p>The camera tracks a line of coloured tape, and a PID controller turns the line's offset into a steering correction. We split that correction across the four mecanum wheels: motors 1 and 3 run at 40 minus the correction and motors 2 and 4 at 40 plus it. Getting the signs right took testing. One sign error only showed up as inaccurate turns after the full program was running.</p>
+<ul>
+<li>Set the arm servos by PWM pulse width to hold the camera in the right pose, using the SDK's arm tool to find the values.</li>
+<li>Drove the chassis by heading angle: 90° forward, 0° right, 180° left.</li>
+<li>Used a distance sensor reading against a threshold to stop the motors. The robot then sidesteps left, drives forward, steps right back to the line, and resumes tracking.</li>
+</ul>
+
+<h2>Sorting with YOLOX</h2>
+<p>We used the lightweight YOLOX Nano model, which suits the Raspberry Pi's limited computing power, to classify two images as a cat or a dog. The arm picks an object up from a fixed point, the camera checks the images on its left and right, and the arm places the object on the side that matches the target class using inverse kinematics. If neither side matches, it scans again.</p>
+<p>We wrote the left and right placing routines: the target coordinates, the claw opening values (reused from an earlier lab), and the state flags. Each place flag resets to false after the drop, and the pick-up flag is set back to true so the robot is ready for the next object.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">PID control</span><span class="chip">YOLOX</span><span class="chip">Inverse kinematics</span><span class="chip">Raspberry Pi</span><span class="chip">PWM</span></div>
+
+<div class="next"><a class="btn solid" href="../index.html#work">All projects</a><a class="btn" href="../index.html#contact">Get in touch</a></div>
+</main>
+</body>
+</html>

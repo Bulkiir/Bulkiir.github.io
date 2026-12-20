@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess-piece gripper and digital twin</title>
+<meta name="claude:search" content="Engineering project case study: reverse engineering a mecanum-wheel robot in SolidWorks, 3D scanning a chess king, designing a 3D-printed gripper sleeve and building a ROS 2 digital twin. Photos, CAD screenshots and a joint calibration table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--soft:light-dark(#55554f,#b5b5ad);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#232321);--line:light-dark(#111111,#f2f2ee)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:16px;align-items:center}
+nav b{font-weight:700;white-space:nowrap}
+nav a.back{margin-left:auto;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav a.back:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+h2{font-size:clamp(24px,3vw,32px);margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 .9em;max-width:70ch}
+.lede{font-size:19px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:15px;margin:22px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta dt{color:var(--soft)}.meta dd{margin:0}
+.hero{margin-top:28px;background:var(--plane)}
+.hero img{width:100%;max-height:560px;object-fit:cover}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.figs .pl{background:#fff;aspect-ratio:4/3;overflow:hidden}
+.figs .pl img{width:100%;height:100%;object-fit:contain}
+.figs .pl.cover img{object-fit:cover}
+ul{padding-left:1.2em;max-width:70ch}li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;margin:10px 0 18px;min-width:min(100%,420px)}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 22%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:14px;padding:4px 10px;background:var(--plane2);border:1px solid color-mix(in srgb,var(--line) 18%,transparent);white-space:nowrap}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid #ffe600;outline-offset:2px}
+@media print{nav,.next{display:none}body{font-size:10.5pt}}
+</style>
+</head>
+<body>
+<nav><b>Bul Kiir Aguer</b><a class="back" href="../index.html#work">Back to all projects</a></nav>
+<main class="wrap">
+
+<h1>Teaching a robot to pick up a chess king</h1>
+<p class="lede">A HiWonder mecanum-wheel robot couldn't reliably grip a chess king with its stock gripper. Across four linked projects our team reverse engineered the robot, scanned the piece, designed and iterated a 3D-printed gripper sleeve, and built a digital twin that moves with the real arm.</p>
+<dl class="meta">
+<dt>Course</dt><dd>MSE 212, Mechatronic Design Studio II, Simon Fraser University</dd>
+<dt>When</dt><dd>January to April 2026</dd>
+<dt>Team</dt><dd>Group 32: three students</dd>
+<dt>My role</dt><dd>Led mechanical design, engineering drawings and component integration</dd>
+<dt>Tools</dt><dd>SolidWorks, 3D scanner, FDM printing, Fusion 360, fusion2urdf, ROS 2 RViz2, MQTT</dd>
+</dl>
+<figure class="hero"><img src="../img/grip-side.jpg" alt="White 3D-printed gripper sleeve on the robot arm holding a wooden chess king"></figure>
+
+<h2>The problem</h2>
+<p>The robot's end effector wasn't shaped to hold a small, curved object like a chess king, so the piece slipped. We set three requirements:</p>
+<ul>
+<li>Grip and lift the chess king securely, without slipping.</li>
+<li>Fit the existing HiWonder gripper with no changes to the robot.</li>
+<li>Have a digital twin that accurately follows the physical robot's movement.</li>
+</ul>
+<p>We were limited by the existing robot geometry, by 3D printer size and material properties, and by the semester's time.</p>
+
+<h2>1. Rebuilding the robot in CAD</h2>
+<p>We started from a STEP file, which is a static model with no feature history. We isolated each body, traced key faces with Convert Entities, and took dimensions with the Measure tool. Then we rebuilt the chassis and wheels as parametric SolidWorks parts using Extruded Boss and Cut, Revolve, Hole Wizard and Fillet, and mated them into a full assembly with concentric and coincident mates.</p>
+<p>Blended edges made fillet radii hard to measure, so we estimated them from nearby straight features. Applying fillets too early caused rebuild errors, which we fixed by moving fillets to the end of the feature tree.</p>
+<div class="figs"><figure><div class="pl"><img src="../img/cad-assembly.jpg" alt="SolidWorks assembly of the robot chassis and mecanum wheel"></div><figcaption>Rebuilt chassis and wheel assembly in SolidWorks.</figcaption></figure></div>
+
+<h2>2. Scanning the chess king</h2>
+<p>We 3D scanned the king and imported the STL mesh into SolidWorks. A mesh of thousands of triangles can't be edited with normal features, so we used it only as a reference. The piece is rotationally symmetric, so we traced its profile with splines on reference planes along its axis and revolved it into a smooth parametric model. We added the base and top details with extrudes, cuts and mirrors.</p>
+<p>We also converted the robot's stock gripper from STEP into an editable part, so we could see why it couldn't hold the piece and design around it.</p>
+<div class="figs"><figure><div class="pl"><img src="../img/scan-mesh.jpg" alt="Raw STL scan mesh of the chess king"></div><figcaption>Raw scan mesh.</figcaption></figure><figure><div class="pl"><img src="../img/scan-model.jpg" alt="Parametric SolidWorks model of the chess king"></div><figcaption>Rebuilt parametric model.</figcaption></figure><figure><div class="pl"><img src="../img/gripper-cad.jpg" alt="Rebuilt SolidWorks model of the stock gripper finger"></div><figcaption>Stock gripper finger rebuilt from STEP.</figcaption></figure></div>
+
+<h2>3. Designing the gripper sleeve</h2>
+<p>We chose a curved clamp: two arms whose inner faces follow the contour of the king's neck, which increases contact area and stops slipping. We also modelled an alternative with a similar curve, but it worked on the same principle with no real advantage, so we put our effort into refining one design. The sleeve is symmetrical for even grip force and slides over the existing gripper finger.</p>
+<h3>First print: too loose</h3>
+<p>The first prototype opened too wide. The king wasn't constrained and had little contact with the sleeve, so it was unstable when lifted. The cause was dimensions based on estimates rather than measurements.</p>
+<h3>Second print: a secure grip</h3>
+<p>We re-measured and re-sketched the part. We reduced the internal spacing, adjusted the curvature to match the king, and improved the fit. We designed for FDM printing, with enough wall thickness, a snug tolerance, a print orientation that needs few supports, and fillets to remove sharp edges.</p>
+<div class="figs"><figure><div class="pl"><img src="../img/sleeve-sketch.jpg" alt="Dimensioned SolidWorks sketch of the refined sleeve"></div><figcaption>Refined sketch with corrected dimensions.</figcaption></figure><figure><div class="pl"><img src="../img/sleeve-cad.jpg" alt="Final SolidWorks model of the gripper sleeve"></div><figcaption>Final sleeve model.</figcaption></figure><figure><div class="pl cover"><img src="../img/grip-top.jpg" alt="Top view of the printed sleeve gripping the king"></div><figcaption>Refined sleeve holding the king.</figcaption></figure></div>
+<p>The refined sleeve lifted the chess king with stable, consistent grip, much less slipping and better alignment. Its limitation is that it's made for this one shape.</p>
+
+<h2>4. Building the digital twin</h2>
+<p>The Fusion 360 model of the robot had no joints, so we added revolute joints to the wheels and arm links with a consistent naming scheme. We also imported our gripper tips and fixed them to the fingers with rigid joints. We exported the model to URDF with the fusion2urdf extension and loaded it in ROS 2 RViz2, with base_link as the reference frame. MQTT carried sensor and motor data between the robot and ROS.</p>
+<p>The lab expected us to guess each joint's limits, reload the simulation and repeat. That was too slow, so we loaded the URDF into a web URDF viewer, set the joint positions by hand, and chose the limits that matched. The result was a very close match between the twin and the real robot.</p>
+<div class="scroll"><table>
+<thead><tr><th>Joint</th><th class="n">Lower (rad)</th><th class="n">Upper (rad)</th></tr></thead>
+<tbody>
+<tr><td>Left finger to wrist</td><td class="n">0.36</td><td class="n">-1.00</td></tr>
+<tr><td>Right finger to wrist</td><td class="n">1.00</td><td class="n">-0.36</td></tr>
+<tr><td>Wrist to lower arm</td><td class="n">-1.00</td><td class="n">2.12</td></tr>
+<tr><td>Lower arm to upper arm</td><td class="n">-3.14</td><td class="n">0</td></tr>
+<tr><td>Upper arm to shoulder</td><td class="n">1.87</td><td class="n">-1.34</td></tr>
+<tr><td>Shoulder to base</td><td class="n">-1.57</td><td class="n">1.57</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--soft)">Calibrated joint angle ranges, each mapped to a servo pulse range of 500 to 2500.</p>
+<div class="figs"><figure><div class="pl cover"><img src="../img/twin-urdf.jpg" alt="URDF model of the robot in a web viewer"></div><figcaption>The robot's URDF in the web viewer we used for calibration.</figcaption></figure><figure><div class="pl cover"><img src="../img/robot-top.jpg" alt="The robot with both printed sleeves fitted"></div><figcaption>The physical robot with the sleeves fitted.</figcaption></figure></div>
+
+<h2>What I'd do next</h2>
+<ul>
+<li>Add wheel tracking so the twin can estimate where the robot is from its start position.</li>
+<li>Add joint encoders. The twin is currently open loop, so it shows the commanded angles, not the measured ones.</li>
+<li>Start from a CAD model that already has joints and standard names, to speed up the URDF export.</li>
+</ul>
+<div class="chips"><span class="chip">SolidWorks</span><span class="chip">Reverse engineering</span><span class="chip">3D scanning</span><span class="chip">FDM 3D printing</span><span class="chip">Fusion 360</span><span class="chip">URDF</span><span class="chip">ROS 2</span><span class="chip">RViz2</span><span class="chip">MQTT</span></div>
+
+<div class="next"><a class="btn solid" href="../index.html#work">All projects</a><a class="btn" href="../index.html#contact">Get in touch</a></div>
+</main>
+</body>
+</html>
